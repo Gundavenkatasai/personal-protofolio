@@ -2503,7 +2503,7 @@ html.is-sbar-drag * {
 /* Water Project Modal & Note Reader */
 .pm {
   z-index: 800;
-  padding: calc(var(--nav-h) * 0.5) var(--pad);
+  padding: 18px var(--pad);
   place-items: center;
   display: grid;
   position: fixed;
@@ -2559,14 +2559,15 @@ html.is-sbar-drag * {
 .pm-panel {
   z-index: 2;
   width: min(1180px, 100%);
-  max-height: calc(100vh - var(--nav-h));
+  max-height: min(860px, calc(100vh - 36px));
   background: var(--bg);
   color: var(--fg);
   scrollbar-width: none;
   border-radius: 28px;
-  grid-template-columns: 1.35fr 1fr;
-  gap: 34px;
-  padding: 26px;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: start;
+  gap: 28px;
+  padding: 24px 26px;
   display: grid;
   position: relative;
   overflow: auto;
@@ -2670,19 +2671,20 @@ html.is-sbar-drag * {
 
 .pm-info {
   flex-direction: column;
-  gap: 18px;
-  padding: 18px 6px 6px 0;
+  gap: 12px;
+  padding: 6px 6px 2px 0;
   display: flex;
 }
 
 .pm-type {
   color: var(--accent);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  padding-right: 50px;
-  font-size: 12px;
+  padding-right: 52px;
+  font-size: 11.5px;
   font-weight: 700;
   display: flex;
 }
@@ -2698,20 +2700,22 @@ html.is-sbar-drag * {
 }
 
 .pm-title {
-  font: 400 clamp(38px, 4.6vw, 76px)/0.96 var(--display);
+  font: 400 clamp(32px, 3.6vw, 56px)/0.96 var(--display);
   text-transform: uppercase;
 }
 
 .pm-desc {
   color: var(--muted);
-  font-size: 16px;
+  font-size: 14.5px;
+  line-height: 1.5;
 }
 
 .pm-highlights {
   list-style: none;
   display: grid;
-  gap: 8px;
-  font-size: 14px;
+  gap: 5px;
+  font-size: 13px;
+  line-height: 1.4;
   color: var(--fg);
 }
 
@@ -2723,15 +2727,15 @@ html.is-sbar-drag * {
 
 .pm-highlights li i {
   color: var(--accent);
-  font-size: 11px;
+  font-size: 10px;
 }
 
 .pm-k {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
-  margin-bottom: 8px;
-  font-size: 12px;
+  margin-bottom: 6px;
+  font-size: 11px;
   font-weight: 700;
 }
 
@@ -2744,31 +2748,36 @@ html.is-sbar-drag * {
 .pm-chips span {
   border: 1px solid var(--line);
   border-radius: 99px;
-  padding: 7px 12px;
-  font-size: 13px;
+  padding: 5px 10px;
+  font-size: 12px;
   font-weight: 600;
 }
 
 .pm-actions {
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 4px;
+  margin-top: 2px;
   display: flex;
+}
+
+.pm-actions .btn {
+  padding: 11px 18px;
+  font-size: 14px;
 }
 
 .pm-nav {
   border-top: 1px solid var(--line);
   align-items: center;
   gap: 14px;
-  margin-top: auto;
+  margin-top: 4px;
   padding-top: 10px;
   display: flex;
 }
 
 .pm-arrow {
   border: 1.5px solid var(--fg);
-  width: 46px;
-  height: 46px;
+  width: 40px;
+  height: 40px;
   transition: 0.3s var(--ease);
   border-radius: 50%;
   place-items: center;

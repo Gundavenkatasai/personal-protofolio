@@ -219,10 +219,11 @@ async function open() {
     .add(() => playWaterRipple(panelEl.value, 160, 1.6), 0.45);
 
   if (panelEl.value) {
+    panelEl.value.scrollTop = 0;
     modalTl.from(
       panelEl.value.querySelectorAll('.pm-info > *'),
-      { y: 24, opacity: 0, duration: 0.7, stagger: 0.05, ease: 'power3.out' },
-      0.7
+      { y: 18, opacity: 0, duration: 0.5, stagger: 0.035, ease: 'power3.out', clearProps: 'transform,opacity' },
+      0.55
     );
   }
 }
@@ -274,12 +275,14 @@ function stepProject(delta: number) {
   nextTick(() => {
     playWaterRipple(panelEl.value, 110, 1.2);
     if (panelEl.value) {
+      panelEl.value.scrollTop = 0;
       gsap.from(panelEl.value.querySelectorAll('.pm-info > *'), {
-        x: 30 * delta,
+        x: 24 * delta,
         opacity: 0,
-        duration: 0.6,
-        stagger: 0.04,
+        duration: 0.45,
+        stagger: 0.03,
         ease: 'power3.out',
+        clearProps: 'transform,opacity',
       });
     }
   });
