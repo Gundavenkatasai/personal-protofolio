@@ -138,7 +138,7 @@ function dropTokens() {
       activeBodies.push({ body, el, w, h });
       el.style.transform = `translate(${x - w / 2}px, ${y - h / 2}px)`;
       gsap.to(el, { opacity: 1, duration: 0.2 });
-    }, seq * 90);
+    }, seq * 40);
     dropTimers.push(timer);
   });
 }
@@ -205,8 +205,8 @@ function init() {
   }
 
   st = ScrollTrigger.create({
-    trigger: box.value,
-    start: 'top 75%',
+    trigger: root.value,
+    start: 'top 98%',
     once: true,
     onEnter: dropTokens,
   });

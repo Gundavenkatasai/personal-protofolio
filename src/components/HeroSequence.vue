@@ -39,7 +39,7 @@
           {{ $t('hero.title2') }}
         </h1>
         <p class="hero-roles">
-          {{ $t('hero.iam') }}
+          {{ rolePrompt }}
           <span class="roles">
             <b
               v-for="(role, idx) in currentRoles"
@@ -88,8 +88,14 @@ const emit = defineEmits<{
   (e: 'loaded'): void;
 }>();
 
-const { tm } = useI18n();
+const { locale, t, tm } = useI18n();
 const currentRoles = computed(() => tm('hero.roles') as string[]);
+const activeRoleIdx = ref(0);
+const rolePrompt = computed(() => {
+  if (locale.value === 'te') return t('hero.iam');
+  const word = currentRoles.value[activeRoleIdx.value] || '';
+  return /^[aeiou]/i.test(word) ? "I'm an" : "I'm a";
+});
 
 const tapeA = Array.from({ length: 8 }, () => HERO_TAPES.a).flat();
 const tapeB = Array.from({ length: 6 }, () => HERO_TAPES.b).flat();
@@ -151,12 +157,22 @@ function drawStage() {
     }
     if (!img?.complete || !img.naturalWidth) return;
     const ratio = img.naturalWidth / img.naturalHeight;
-    const drawH = mobile ? Math.min(h * 0.72, w * 1.15) : h - navPx - 20 * dpr;
+    const drawH = mobile ? Math.min(h * 0.72, w * 1.15) : Math.min(h - navPx - 36 * dpr, w * 0.50);
     const drawW = drawH * ratio;
     const panX = mobile ? 0 : frameState.mx * 10 * dpr;
     const dx = (w - drawW) / 2 + panX;
     const dy = h - drawH;
     ctx2d.drawImage(img, dx, dy, drawW, drawH);
+
+    // Subtle soft bottom edge feather so torso blends naturally above stats border
+    const fadeH = Math.max(24 * dpr, drawH * 0.065);
+    const grad = ctx2d.createLinearGradient(0, h - fadeH, 0, h);
+    grad.addColorStop(0, 'rgba(0,0,0,0)');
+    grad.addColorStop(1, 'rgba(0,0,0,0.85)');
+    ctx2d.globalCompositeOperation = 'destination-out';
+    ctx2d.fillStyle = grad;
+    ctx2d.fillRect(0, h - fadeH, w, fadeH);
+    ctx2d.globalCompositeOperation = 'source-over';
     return;
   }
 
@@ -342,14 +358,14 @@ function setupScrollAnimations() {
 
     tl.fromTo(
       '.hero-over .ow > span',
-      { yPercent: 140 },
-      { yPercent: 0, duration: 0.14, stagger: 0.07, ease: 'power2.out' },
-      0.3
+      { yPercent: 55, opacity: 0 },
+      { yPercent: 0, opacity: 1, duration: 0.14, stagger: 0.055, ease: 'power2.out' },
+      0.42
     )
       .to(
         '.hero-over .ow > span',
-        { yPercent: -140, duration: 0.12, stagger: 0.05, ease: 'power2.in' },
-        0.7
+        { yPercent: -55, opacity: 0, duration: 0.12, stagger: 0.04, ease: 'power2.in' },
+        0.72
       )
       .to('.hero-bigname', { scale: 1.15, opacity: 0.08, duration: 0.2 }, 0.8);
   }, heroEl.value);
@@ -363,6 +379,7 @@ function startRoleCycle() {
   roleTimer = window.setInterval(() => {
     const prev = roleEls[idx];
     idx = (idx + 1) % roleEls.length;
+    activeRoleIdx.value = idx;
     const next = roleEls[idx];
     if (prev && next) {
       gsap.to(prev, { yPercent: -110, duration: 0.6, ease: 'power3.inOut' });
@@ -385,7 +402,7 @@ onMounted(async () => {
   if (canvasEl.value) {
     ctx2d = canvasEl.value.getContext('2d');
   }
-  gsap.set('.hero-over .ow > span', { yPercent: 140 });
+  gsap.set('.hero-over .ow > span', { yPercent: 55, opacity: 0 });
   resizeCanvas();
   window.addEventListener('resize', resizeCanvas);
   window.addEventListener('mousemove', onPointerMove);

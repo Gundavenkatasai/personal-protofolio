@@ -47,12 +47,13 @@ function init() {
     animateSplitHeading(root.value?.querySelector('.split') as HTMLElement | null);
     gsap.utils.toArray<HTMLElement>('.xp-row').forEach((row) => {
       gsap.from(row.children, {
-        y: 50,
+        y: 22,
         opacity: 0,
-        duration: 0.9,
-        stagger: 0.08,
-        ease: 'expo.out',
-        scrollTrigger: { trigger: row, start: 'top 88%' },
+        duration: 0.5,
+        stagger: 0.04,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: row, start: 'top 96%' },
       });
     });
   }, root.value);

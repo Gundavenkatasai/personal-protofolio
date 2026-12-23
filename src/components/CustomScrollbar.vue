@@ -53,7 +53,7 @@ function onTrackDown(e: MouseEvent) {
 }
 
 function onMouseMove(e: MouseEvent) {
-  active.value = dragging.value || window.innerWidth - e.clientX < 40;
+  active.value = dragging.value || window.innerWidth - e.clientX < 24;
   if (dragging.value) {
     scrollToTarget(clientYToScroll(e.clientY), { immediate: true });
   }

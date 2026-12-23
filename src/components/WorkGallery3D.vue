@@ -129,8 +129,8 @@ function rebuildTunnel() {
       p,
       i,
       side,
-      ax: 0.23 + rng() * 0.21,
-      ay: ySide * (0.20 + rng() * 0.22),
+      ax: 0.25 + rng() * 0.18,
+      ay: ySide * (0.19 + rng() * 0.12),
       ry: -side * (6 + rng() * 14),
       ph: rng() * Math.PI * 2,
       sp: 0.6 + rng() * 0.6,
@@ -165,8 +165,8 @@ function initialOffset(): number {
 
 function renderFrame(_time: number, deltaTime: number) {
   if (!isVisible || !stage.value || !world.value) return;
-  const w = stage.value.clientWidth;
-  const h = stage.value.clientHeight;
+  const w = world.value.clientWidth;
+  const h = world.value.clientHeight;
   const mobile = w < 760;
   const count = tunnelItems.value.length;
   const gap = mobile ? 300 : 420;

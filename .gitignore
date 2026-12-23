@@ -9,3 +9,16 @@ dist-ssr/
 *.log
 .DS_Store
 Thumbs.db
+
+node_modules/
+dist/
+dist-ssr/
+.vercel/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+*.log
+.DS_Store
+Thumbs.db
+

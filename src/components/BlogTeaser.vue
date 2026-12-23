@@ -44,6 +44,7 @@
           </span>
           <span class="note-h">{{ article.title }}</span>
           <span v-if="idx === 0" class="note-text">{{ article.description }}</span>
+          <span v-if="idx === 0 && article.body[0]" class="note-text note-excerpt">{{ article.body[0] }}</span>
           <span class="note-go">
             {{ $t('blog.read') }}
             <span class="note-arrow"><i class="fa-solid fa-arrow-right"></i></span>
@@ -68,11 +69,14 @@ const articles = computed(() => NOTES[locale.value === 'te' ? 'te' : 'en']);
 const root = ref<HTMLElement | null>(null);
 let ctx: gsap.Context | undefined;
 
+const EN_MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+
 function formatDate(dateStr: string): string {
-  return new Date(`${dateStr}T12:00:00Z`).toLocaleDateString(
-    locale.value === 'te' ? 'te-IN' : 'en-GB',
-    { day: 'numeric', month: 'short', year: 'numeric' }
-  );
+  const d = new Date(`${dateStr}T12:00:00Z`);
+  if (locale.value === 'te') {
+    return d.toLocaleDateString('te-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+  return `${d.getUTCDate()} ${EN_MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
 
 function onCardMove(e: MouseEvent) {
@@ -117,26 +121,27 @@ function init() {
     });
 
     gsap.utils.toArray<HTMLElement>('.note-card').forEach((card, idx) => {
-      const tl = gsap.timeline({ scrollTrigger: { trigger: card, start: 'top 88%' } });
+      const tl = gsap.timeline({ scrollTrigger: { trigger: card, start: 'top 96%' } });
       tl.from(card, {
-        y: 120,
-        rotate: idx % 2 ? 4 : -4,
+        y: 36,
+        rotate: idx % 2 ? 2 : -2,
         opacity: 0,
-        duration: 1.1,
-        delay: idx * 0.08,
-        ease: 'expo.out',
+        duration: 0.55,
+        delay: idx * 0.04,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
       });
       const imgWrap = card.querySelector('.note-img');
       const img = card.querySelector('.note-img img');
       const bodyKids = card.querySelectorAll('.note-body > *');
       if (imgWrap) {
-        tl.from(imgWrap, { clipPath: 'inset(100% 0% 0% 0% round 20px)', duration: 0.75, ease: 'expo.inOut' }, '-=0.9');
+        tl.from(imgWrap, { clipPath: 'inset(100% 0% 0% 0% round 20px)', duration: 0.5, ease: 'expo.inOut', clearProps: 'clipPath' }, '-=0.4');
       }
       if (img) {
-        tl.from(img, { scale: 1.08, duration: 0.85, ease: 'power3.out' }, '<');
+        tl.from(img, { scale: 1.06, duration: 0.6, ease: 'power3.out', clearProps: 'transform' }, '<');
       }
       if (bodyKids.length) {
-        tl.from(bodyKids, { y: 24, opacity: 0, duration: 0.7, stagger: 0.06, ease: 'power3.out' }, '-=0.8');
+        tl.from(bodyKids, { y: 12, opacity: 0, duration: 0.4, stagger: 0.03, ease: 'power3.out', clearProps: 'transform,opacity' }, '-=0.35');
       }
     });
   }, root.value);

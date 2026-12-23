@@ -62,12 +62,13 @@ function init() {
     animateSplitHeading(root.value?.querySelector('.split') as HTMLElement | null);
 
     gsap.from('.scard', {
-      y: 80,
+      y: 36,
       opacity: 0,
-      duration: 1,
-      stagger: 0.1,
+      duration: 0.55,
+      stagger: 0.06,
       ease: 'expo.out',
-      scrollTrigger: { trigger: '.skills-cards', start: 'top 85%' },
+      clearProps: 'transform,opacity',
+      scrollTrigger: { trigger: '.skills-cards', start: 'top 95%' },
     });
   }, root.value);
 }

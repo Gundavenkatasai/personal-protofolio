@@ -65,22 +65,22 @@ export const PROJECTS: ProjectItem[] = [
     name: 'PizzaCraft',
     f: ['fullstack', 'realtime'],
     type: {
-      en: 'Multi-Portal Ordering Platform · Live',
+      en: 'Multi-Portal Ordering · Live',
       te: 'మల్టీ-పోర్టల్ ఫుడ్ ఆర్డరింగ్ · లైవ్',
     },
     desc: {
-      en: 'Unified full-stack food ordering platform with Customer, Admin, and Super Admin portals, 105+ menu items, 4-stage live Socket.IO order tracking, server-side Razorpay checkout verification, and 8% GST calculation.',
-      te: 'Customer, Admin & Super Admin పోర్టల్స్, 105+ మెనూ ఐటమ్స్, Socket.IO 4-స్టేజ్ లైవ్ ట్రాకింగ్ మరియు సర్వర్-సైడ్ Razorpay వెరిఫికేషన్‌తో కూడిన ఫుల్-స్టాక్ ప్లాట్‌ఫామ్.',
+      en: 'Unified full-stack food ordering platform with Customer, Admin, and Super Admin portals, 105+ menu items, 4-stage live Socket.IO order tracking, server-side Razorpay checkout verification, and a configured 8% demo GST calculation.',
+      te: 'Customer, Admin & Super Admin పోర్టల్స్, 105+ మెనూ ఐటమ్స్, Socket.IO 4-స్టేజ్ లైవ్ ట్రాకింగ్ మరియు సర్వర్-సైడ్ Razorpay వెరిఫికేషన్ & 8% డెమో GST తో కూడిన ఫుల్-స్టాక్ ప్లాట్‌ఫామ్.',
     },
     highlights: {
       en: [
         'Role-based Customer, Admin & Super Admin portals synced via Socket.IO',
-        'Server-side Razorpay payment signature verification & 8% GST math',
+        'Server-side Razorpay payment signature verification & configured 8% demo GST',
         'Serverless deployment on Vercel + MongoDB Atlas with automated seed scripts',
       ],
       te: [
         'Socket.IO తో 2 అడ్మిన్ డ్యాష్‌బోర్డ్‌లకు రియల్-టైమ్ ఆర్డర్ సింక్',
-        'సర్వర్-సైడ్ Razorpay వెరిఫికేషన్ & 8% GST క్యాలిక్యులేషన్',
+        'సర్వర్-సైడ్ Razorpay వెరిఫికేషన్ & 8% డెమో GST క్యాలిక్యులేషన్',
         'Vercel + MongoDB Atlas పై ఆటోమేటెడ్ సీడ్ స్క్రిప్ట్స్‌తో డిప్లాయ్‌మెంట్',
       ],
     },

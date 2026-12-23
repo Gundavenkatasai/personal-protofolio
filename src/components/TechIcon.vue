@@ -16,7 +16,7 @@
     </template>
     <template v-else-if="name === 'nodejs'">
       <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="none" stroke="#5FA04E" stroke-width="2" />
-      <text x="12" y="15" text-anchor="middle" fill="#5FA04E" font-size="7.5" font-weight="800" font-family="sans-serif">JS</text>
+      <path d="M9.2 15.5V8.5L14.8 15.5V8.5" fill="none" stroke="#5FA04E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
     </template>
     <template v-else-if="name === 'express'">
       <rect x="2" y="3" width="20" height="18" rx="4" fill="#18181b" stroke="var(--line)" stroke-width="1.4" />
@@ -26,8 +26,10 @@
       <path d="M12 2C12 2 18 7.5 18 13C18 16.5 15.5 19.4 12.6 20.4L12 22L11.4 20.4C8.5 19.4 6 16.5 6 13C6 7.5 12 2 12 2Z" fill="#47A248" />
     </template>
     <template v-else-if="name === 'postgresql'">
-      <circle cx="12" cy="11" r="7" fill="none" stroke="#4169E1" stroke-width="2" />
-      <path d="M9 17V21M15 17V21" stroke="#4169E1" stroke-width="2" stroke-linecap="round" />
+      <path d="M16.5 4.5C14.8 3.2 12.6 3.5 11.4 4.4C10.2 3.5 7.9 3.4 6.3 4.8C4.4 6.4 4.3 9.7 5.5 12.1C6.5 14 8.2 14.9 9.5 14.8L9.6 18.8C9.6 20 10.6 20.8 11.8 20.6C12.8 20.4 13.5 19.6 13.5 18.5V16.2C14.8 16.2 16.1 15.8 17.2 14.8C19.2 13 19.5 8.5 18.4 6.3C17.9 5.4 17.2 5 16.5 4.5Z" fill="none" stroke="#336791" stroke-width="1.8" stroke-linejoin="round" />
+      <circle cx="9.2" cy="9.2" r="1" fill="#336791" />
+      <circle cx="14.5" cy="9.2" r="1" fill="#336791" />
+      <path d="M11.6 12.5V17.8" stroke="#336791" stroke-width="1.8" stroke-linecap="round" />
     </template>
     <template v-else-if="name === 'fastapi'">
       <circle cx="12" cy="12" r="10" fill="#009688" />

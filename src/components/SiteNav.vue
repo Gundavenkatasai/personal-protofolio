@@ -156,9 +156,37 @@ const activeHash = ref('');
 const isScrolled = computed(() => scrollState.y > 40);
 
 let menuTl: gsap.core.Timeline | null = null;
-let io: IntersectionObserver | null = null;
+let scrollLockUntil = 0;
+
+const spySections = ['#about', '#skills', '#experience', '#work', '#faq', '#blog', '#contact'];
+
+function updateActiveFromScroll() {
+  if (Date.now() < scrollLockUntil) return;
+  const y = scrollState.y;
+  if (y < Math.max(260, window.innerHeight * 0.55)) {
+    activeHash.value = '';
+    return;
+  }
+  const probeY = window.innerHeight * 0.42;
+  let current = '';
+  for (const sel of spySections) {
+    const el = document.querySelector(sel);
+    if (!el) continue;
+    const rect = el.getBoundingClientRect();
+    if (rect.top <= probeY) {
+      current = sel === '#faq' ? '#blog' : sel;
+    }
+  }
+  activeHash.value = current;
+}
 
 function go(target: string) {
+  if (target === '#top') {
+    activeHash.value = '';
+  } else {
+    activeHash.value = target === '#faq' ? '#blog' : target;
+  }
+  scrollLockUntil = Date.now() + 1500;
   scrollToTarget(target === '#top' ? 0 : target);
 }
 
@@ -221,46 +249,13 @@ onMounted(() => {
       .fromTo(foot, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.04, ease: 'expo.out' }, 0.32);
   }
 
-  io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        if (entry.target.classList.contains('hero')) {
-          activeHash.value = '';
-        } else if (entry.target.id === 'faq') {
-          activeHash.value = '#blog';
-        } else if (entry.target.id) {
-          activeHash.value = `#${entry.target.id}`;
-        }
-      });
-    },
-    { rootMargin: '-45% 0px -50% 0px' }
-  );
-
-  const heroTarget = document.querySelector('.hero');
-  if (heroTarget) io.observe(heroTarget);
-
-  const faqTarget = document.querySelector('#faq');
-  if (faqTarget) io.observe(faqTarget);
-
-  navItems.forEach((item) => {
-    const target = document.querySelector(item.href);
-    if (target) io?.observe(target);
-  });
-
-  watch(
-    () => scrollState.y,
-    (y) => {
-      if (y < 240) activeHash.value = '';
-    }
-  );
+  watch(() => scrollState.y, updateActiveFromScroll, { immediate: true });
 
   document.addEventListener('keydown', onKeydown);
   window.addEventListener('resize', onResize);
 });
 
 onUnmounted(() => {
-  io?.disconnect();
   document.removeEventListener('keydown', onKeydown);
   window.removeEventListener('resize', onResize);
 });

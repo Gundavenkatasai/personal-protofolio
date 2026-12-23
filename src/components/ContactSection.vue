@@ -360,26 +360,27 @@ function init() {
     animateSplitHeading(root.value?.querySelector('.split') as HTMLElement | null);
 
     gsap.from('.contact-list li, .form > .field', {
-      y: 40,
+      y: 20,
       opacity: 0,
-      duration: 0.9,
-      stagger: 0.06,
-      ease: 'expo.out',
-      scrollTrigger: { trigger: '.contact-grid', start: 'top 85%' },
+      duration: 0.48,
+      stagger: 0.03,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity',
+      scrollTrigger: { trigger: '.contact-grid', start: 'top 95%' },
     });
 
     if (sendBtnEl.value) {
       gsap.fromTo(
         sendBtnEl.value,
-        { y: 30, scale: 0.9, autoAlpha: 0 },
+        { y: 18, scale: 0.96, autoAlpha: 0 },
         {
           y: 0,
           scale: 1,
           autoAlpha: 1,
-          duration: 0.9,
-          ease: 'back.out(1.7)',
+          duration: 0.48,
+          ease: 'back.out(1.4)',
           clearProps: 'transform,opacity,visibility',
-          scrollTrigger: { trigger: sendBtnEl.value, start: 'top 95%' },
+          scrollTrigger: { trigger: '.contact-grid', start: 'top 95%' },
         }
       );
     }

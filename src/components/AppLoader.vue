@@ -82,7 +82,7 @@ const counterObj = { p: 0 };
 const words = ['GUNDA', 'VENKATA', 'SAI'];
 const clipId = `ldr-clip-${Math.random().toString(36).slice(2, 8)}`;
 const fontSize = 200;
-const lineStep = fontSize * 0.86;
+const lineStep = fontSize * 1.05;
 const lineY = (idx: number) => fontSize * 0.86 + idx * lineStep;
 
 const box = ref({ x: -340, y: 0, w: 680, h: 536 });

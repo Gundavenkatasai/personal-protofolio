@@ -150,8 +150,8 @@ export const TIMELINE: TimelineEntry[] = [
   },
   {
     date: { en: 'Jun 2025 — Jul 2025', te: 'జూన్ 2025 — జూలై 2025' },
-    role: { en: 'DSA & OOP Intensive (C++ / STL)', te: 'DSA & OOP లైవ్ ట్రైనింగ్ (C++ / STL)' },
-    co: 'CSEPATHSALA',
+    role: { en: 'C++ DSA & OOP Intensive', te: 'C++ DSA & OOP ట్రైనింగ్' },
+    co: 'CSEPathshala',
     meta: { en: '250+ LeetCode & GFG Problems', te: '250+ LeetCode & GFG సమస్యలు' },
     text: {
       en: 'Strengthened algorithmic problem solving across arrays, trees, graphs, dynamic programming, recursion, and time/space complexity optimization.',
@@ -161,12 +161,12 @@ export const TIMELINE: TimelineEntry[] = [
   },
   {
     date: { en: 'Apr 2025 — Jul 2025', te: 'ఏప్రిల్ 2025 — జూలై 2025' },
-    role: { en: 'SQL/NoSQL & Computer Networks', te: 'డేటాబేస్ & కంప్యూటర్ నెట్‌వర్క్స్' },
+    role: { en: 'Database Admin (SQL & NoSQL) & Networks', te: 'డేటాబేస్ అడ్మిన్ (SQL & NoSQL) & నెట్‌వర్క్స్' },
     co: 'MongoDB & NPTEL',
     meta: { en: 'Dual Technical Certifications', te: 'డ్యూయల్ టెక్నికల్ సర్టిఫికేషన్స్' },
     text: {
-      en: 'Earned MongoDB Advanced SQL & NoSQL Database Administration and NPTEL Advanced Computer Networks certifications covering indexing, transactions, and protocols.',
-      te: 'MongoDB అడ్వాన్స్‌డ్ SQL/NoSQL అడ్మినిస్ట్రేషన్ మరియు NPTEL అడ్వాన్స్‌డ్ కంప్యూటర్ నెట్‌వర్క్స్ సర్టిఫికేషన్స్ సాధించాను.',
+      en: 'Earned MongoDB NoSQL Database Administration (alongside relational SQL training) and NPTEL Advanced Computer Networks certifications covering indexing, transactions, and protocols.',
+      te: 'MongoDB అడ్వాన్స్‌డ్ NoSQL/SQL డేటాబేస్ అడ్మినిస్ట్రేషన్ మరియు NPTEL అడ్వాన్స్‌డ్ కంప్యూటర్ నెట్‌వర్క్స్ సర్టిఫికేషన్స్ సాధించాను.',
     },
     tags: ['MongoDB', 'PostgreSQL', 'Computer Networks'],
   },
@@ -177,8 +177,8 @@ export const TIMELINE: TimelineEntry[] = [
     meta: { en: 'Phagwara, Punjab · CGPA 7.72', te: 'ఫగ్వాడా, పంజాబ్ · CGPA 7.72' },
     edu: true,
     text: {
-      en: 'Core CS curriculum in Data Structures, DBMS, OS, Networks & OOP. Prior academics: Sr Junior College Guntur (Intermediate PCM 94.8%) & Geethanjali High School (SSC 10.0 GPA).',
-      te: 'Data Structures, DBMS, OS, Computer Networks & OOP లో స్ట్రాంగ్ ఫౌండేషన్. ఇంటర్మీడియట్ (గుంటూరు): 94.8% · SSC (వినుకొండ): 10.0 GPA.',
+      en: 'Core CS curriculum in Data Structures, DBMS, OS, Networks & OOP. Prior academics: Sr. Junior College, Guntur (Intermediate PCM 94.8%) & Geethanjali High School (SSC 10.0 GPA).',
+      te: 'Data Structures, DBMS, OS, Computer Networks & OOP లో స్ట్రాంగ్ ఫౌండేషన్. ఇంటర్మీడియట్ (Sr. జూనియర్ కాలేజ్, గుంటూరు): 94.8% · SSC (వినుకొండ): 10.0 GPA.',
     },
     tags: ['CGPA 7.72', '94.8% Inter', '10.0 SSC'],
   },
@@ -234,8 +234,25 @@ export const FAQS: Record<'en' | 'te', FaqEntry[]> = {
 export const NOTES: Record<'en' | 'te', NoteArticle[]> = {
   en: [
     {
+      slug: 'multi-portal-pizzacraft-razorpay',
+      cover: '/notes/razorpay-sync.webp',
+      title: 'Multi-Portal Order Sync & Server-Side Razorpay Verification in PizzaCraft',
+      description:
+        'Coordinating Customer, Admin, and Super Admin portals over Socket.IO with atomic Razorpay signature verification, configured 8% GST calculation, and Vercel serverless + MongoDB Atlas.',
+      date: '2025-12-10',
+      minutes: 4,
+      tags: ['Full-Stack', 'MERN & Razorpay'],
+      repoUrl: 'https://github.com/Gundavenkatasai/pizza_craft',
+      liveUrl: 'https://pizza-craft-1zi3.vercel.app/',
+      body: [
+        'Never trust cart totals coming from the browser. In PizzaCraft, the client submits item IDs and customizations, while the Express backend recalculates authoritative menu prices across 105+ items, applies the configured 8% demo GST tax rate, and generates the Razorpay order.',
+        'On payment callback, HMAC-SHA256 signature verification executes server-side before an order transitions into the live kitchen pipeline.',
+        'Using room-scoped Socket.IO events, all 4 order stages synchronize instantaneously across the customer tracker and two admin dashboards without polling.',
+      ],
+    },
+    {
       slug: 'deterministic-ats-multi-llm-fallback',
-      cover: '/projects/interviewai.webp',
+      cover: '/notes/ats-architecture.webp',
       title: 'Engineering a 100-Point Deterministic ATS Engine Without LLM Hallucinations',
       description:
         'How InterviewAI blends a 20+ rule scoring rubric, 4-platform job deduplication, anti-hallucination guardrails, and Gemini/Groq/OpenAI fallback routing.',
@@ -252,7 +269,7 @@ export const NOTES: Record<'en' | 'te', NoteArticle[]> = {
     },
     {
       slug: 'realtime-webrtc-socketio-lpulive',
-      cover: '/projects/lpulive.webp',
+      cover: '/notes/webrtc-latency.webp',
       title: 'Cutting Peer-to-Peer Chat Latency by ~40% with Socket.IO & WebRTC',
       description:
         'Inside LPU Live: JWT-secured REST endpoints, online presence tracking, and direct WebRTC PeerJS data channels for campus-scale messaging.',
@@ -267,28 +284,27 @@ export const NOTES: Record<'en' | 'te', NoteArticle[]> = {
         'Every REST endpoint and socket handshake is gated behind JWT authentication tied to university registration numbers, ensuring session isolation and clean state recovery across reloads.',
       ],
     },
-    {
-      slug: 'multi-portal-pizzacraft-razorpay',
-      cover: '/projects/pizzacraft-home.webp',
-      title: 'Multi-Portal Order Sync & Server-Side Razorpay Verification in PizzaCraft',
-      description:
-        'Coordinating Customer, Admin, and Super Admin portals over Socket.IO with atomic Razorpay signature verification, 8% GST math, and Vercel serverless + MongoDB Atlas.',
-      date: '2025-12-10',
-      minutes: 4,
-      tags: ['Full-Stack', 'MERN & Razorpay'],
-      repoUrl: 'https://github.com/Gundavenkatasai/pizza_craft',
-      liveUrl: 'https://pizza-craft-1zi3.vercel.app/',
-      body: [
-        'Never trust cart totals coming from the browser. In PizzaCraft, the client submits item IDs and customizations, while the Express backend recalculates authoritative menu prices across 105+ items, applies 8% GST, and generates the Razorpay order.',
-        'On payment callback, HMAC-SHA256 signature verification executes server-side before an order transitions into the live kitchen pipeline.',
-        'Using room-scoped Socket.IO events, all 4 order stages synchronize instantaneously across the customer tracker and two admin dashboards without polling.',
-      ],
-    },
   ],
   te: [
     {
+      slug: 'multi-portal-pizzacraft-razorpay',
+      cover: '/notes/razorpay-sync.webp',
+      title: 'PizzaCraft లో మల్టీ-పోర్టల్ సింక్ & Razorpay సర్వర్ వెరిఫికేషన్',
+      description:
+        'Customer, Admin, Super Admin పోర్టల్స్ మధ్య Socket.IO లైవ్ ఆర్డర్ ట్రాకింగ్ & కాన్ఫిగర్ చేసిన 8% డెమో GST సర్వర్-సైడ్ చెక్‌అవుట్.',
+      date: '2025-12-10',
+      minutes: 4,
+      tags: ['ఫుల్-స్టాక్', 'MERN & Razorpay'],
+      repoUrl: 'https://github.com/Gundavenkatasai/pizza_craft',
+      liveUrl: 'https://pizza-craft-1zi3.vercel.app/',
+      body: [
+        'బ్రౌజర్ నుండి వచ్చే ధరలను ఎప్పుడూ నమ్మకూడదు. PizzaCraft బ్యాక్‌ఎండ్ 105+ ఐటమ్స్ ధరలను సర్వర్‌లోనే లెక్కించి, కాన్ఫిగర్ చేసిన 8% డెమో GST కలిపి Razorpay ఆర్డర్ క్రియేట్ చేస్తుంది.',
+        'పేమెంట్ సక్సెస్ అయిన తర్వాత HMAC-SHA256 సిగ్నేచర్ వెరిఫికేషన్ పూర్తయితేనే 4 ఆర్డర్ స్టేజ్‌లు Socket.IO ద్వారా కస్టమర్ మరియు 2 అడ్మిన్ డ్యాష్‌బోర్డ్‌లలో లైవ్‌లో అప్‌డేట్ అవుతాయి.',
+      ],
+    },
+    {
       slug: 'deterministic-ats-multi-llm-fallback',
-      cover: '/projects/interviewai.webp',
+      cover: '/notes/ats-architecture.webp',
       title: 'LLM హాలోసినేషన్ లేని 100-పాయింట్ డిటర్మినిస్టిక్ ATS ఇంజిన్ నిర్మాణం',
       description:
         'InterviewAI లో 20+ రూల్స్ స్కోరింగ్, 4-ప్లాట్‌ఫామ్ జాబ్ డిడూప్లికేషన్, మరియు Gemini/Groq/OpenAI ఫాల్‌బ్యాక్ రౌటింగ్ ఎలా పనిచేస్తాయో పూర్తి వివరణ.',
@@ -304,7 +320,7 @@ export const NOTES: Record<'en' | 'te', NoteArticle[]> = {
     },
     {
       slug: 'realtime-webrtc-socketio-lpulive',
-      cover: '/projects/lpulive.webp',
+      cover: '/notes/webrtc-latency.webp',
       title: 'Socket.IO & WebRTC తో చాట్ లేటెన్సీని ~40% ఎలా తగ్గించాను',
       description:
         'LPU Live లో JWT సెక్యూరిటీ, ఆన్‌లైన్ ప్రెజెన్స్, మరియు PeerJS P2P కనెక్షన్ల ఆర్కిటెక్చర్.',
@@ -316,22 +332,6 @@ export const NOTES: Record<'en' | 'te', NoteArticle[]> = {
       body: [
         'LPU Live లో విద్యార్థులు రిజిస్ట్రేషన్ నంబర్లతో లాగిన్ అయి రియల్-టైమ్ చాట్ చేయగలరు. టైపింగ్ ఇండికేటర్లు, ఆన్‌లైన్ ప్రెజెన్స్ మరియు రీడ్ రసీదుల కోసం Socket.IO వాడాము.',
         'ఇద్దరు యాక్టివ్ యూజర్ల మధ్య నేరుగా WebRTC / PeerJS P2P ఛానెల్ ఏర్పాటు చేయడం ద్వారా సర్వర్ రిలే తగ్గి మెసేజ్ లేటెన్సీ దాదాపు ~40% తగ్గింది.',
-      ],
-    },
-    {
-      slug: 'multi-portal-pizzacraft-razorpay',
-      cover: '/projects/pizzacraft-home.webp',
-      title: 'PizzaCraft లో మల్టీ-పోర్టల్ సింక్ & Razorpay సర్వర్ వెరిఫికేషన్',
-      description:
-        'Customer, Admin, Super Admin పోర్టల్స్ మధ్య Socket.IO లైవ్ ఆర్డర్ ట్రాకింగ్ & 8% GST సర్వర్-సైడ్ చెక్‌అవుట్.',
-      date: '2025-12-10',
-      minutes: 4,
-      tags: ['ఫుల్-స్టాక్', 'MERN & Razorpay'],
-      repoUrl: 'https://github.com/Gundavenkatasai/pizza_craft',
-      liveUrl: 'https://pizza-craft-1zi3.vercel.app/',
-      body: [
-        'బ్రౌజర్ నుండి వచ్చే ధరలను ఎప్పుడూ నమ్మకూడదు. PizzaCraft బ్యాక్‌ఎండ్ 105+ ఐటమ్స్ ధరలను సర్వర్‌లోనే లెక్కించి, 8% GST కలిపి Razorpay ఆర్డర్ క్రియేట్ చేస్తుంది.',
-        'పేమెంట్ సక్సెస్ అయిన తర్వాత HMAC-SHA256 సిగ్నేచర్ వెరిఫికేషన్ పూర్తయితేనే 4 ఆర్డర్ స్టేజ్‌లు Socket.IO ద్వారా కస్టమర్ మరియు 2 అడ్మిన్ డ్యాష్‌బోర్డ్‌లలో లైవ్‌లో అప్‌డేట్ అవుతాయి.',
       ],
     },
   ],
